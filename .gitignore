@@ -1,0 +1,10 @@
+# Solo se sube la web; lo demas se queda en la PC.
+/*
+!/.gitignore
+!/index.html
+!/css/
+!/js/
+!/assets/
+Thumbs.db
+.DS_Store
+*.log

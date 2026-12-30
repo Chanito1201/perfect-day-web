@@ -1,0 +1,2 @@
+Fotos de los perfumes: WebP de 800x800 con fondo transparente.
+Las crea scripts/imagenes.py. El nombre es el "id" del perfume en scripts/catalogo.json.

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Perfect Day · Perfumes en Honduras</title>
+  <meta name="description" content="¿Para quién es? Te ayudamos a elegir. Arma tu pedido de perfumes en la web y ciérralo por WhatsApp.">
+  <!-- En pruebas: no aparecer en buscadores. Quita esta linea al lanzar la tienda. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FCFBF8">
+  <meta property="og:title" content="Perfect Day · Tu aroma para un buen día">
+  <meta property="og:description" content="Elige tu perfume y cierra tu pedido por WhatsApp.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Nunito+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="saltar" href="#perfumes">Ir a los perfumes</a>
+
+  <header class="barra">
+    <a class="marca" href="#inicio"><img src="assets/logo.svg" alt="" width="44" height="44"><span>perfect day</span></a>
+    <nav aria-label="Principal">
+      <a href="#perfumes">Perfumes</a>
+      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
+    <a class="btn btn-oscuro btn-pedido" href="#pedido">Mi pedido <span id="contador" class="contador">0</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="portada">
+      <div class="portada-texto">
+        <h1>Tu aroma para un buen día</h1>
+        <p>¿Es para ti o para regalar? Te ayudamos a elegir y lo enviamos a tu puerta.</p>
+        <div class="portada-botones">
+          <a class="btn" href="#elegir">Ayúdame a elegir</a>
+          <a class="btn btn-borde" href="#perfumes">Ver perfumes</a>
+        </div>
+      </div>
+      <div class="vitrina" id="vitrina"></div>
+    </section>
+
+    <section id="perfumes" class="bloque">
+      <div class="catalogo-cabeza">
+        <h2>Nuestros perfumes</h2>
+        <label class="orden">Ordenar
+          <select id="orden">
+            <option value="">Destacados</option>
+            <option value="menor">Menor precio</option>
+            <option value="mayor">Mayor precio</option>
+          </select>
+        </label>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar perfumes"></div>
+      <div class="catalogo" id="catalogo"></div>
+    </section>
+
+    <section class="bloque asesoria">
+      <div>
+        <h2>¿No sabes cuál elegir?</h2>
+        <p>Responde tres preguntas y te mostramos los que mejor van contigo.</p>
+      </div>
+      <a class="btn" href="#elegir">Ayúdame a elegir</a>
+    </section>
+
+    <section id="como-pedir" class="bloque bloque-cielo">
+      <h2>Cómo pedir</h2>
+      <ol class="pasos">
+        <li><b>Elige</b>Agrega tus perfumes al pedido.</li>
+        <li><b>Envía</b>Se abre WhatsApp con todo escrito.</li>
+        <li><b>Confirma y paga</b>Transferencia, tarjeta o contra entrega.</li>
+        <li><b>Recibe</b>Te damos el número de guía.</li>
+      </ol>
+    </section>
+
+    <section id="ayuda" class="bloque ayuda">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+        <details><summary>¿Pago en la página?</summary><p>No. Aquí solo armas tu pedido; el pago se coordina por WhatsApp.</p></details>
+        <details><summary>¿Cuánto cuesta el envío?</summary><p>Depende de tu zona. Te lo confirmamos en el chat antes de que pagues.</p></details>
+        <details><summary>¿Cuánto tarda?</summary><p>Te decimos la fecha antes de que pagues.</p></details>
+        <details><summary>¿Y si llega dañado?</summary><p>Escríbenos con una foto el mismo día y lo resolvemos según la política de cambios.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="marca"><img src="assets/logo.svg" alt="" width="44" height="44"><span>perfect day</span></div>
+    <p>Tegucigalpa, Honduras</p>
+    <p class="pie-enlaces">
+      <a href="https://www.instagram.com/perfectday.hn/" target="_blank" rel="noopener">Instagram</a>
+      <a data-whatsapp="Hola, Perfect Day. Tengo una pregunta." href="#ayuda">WhatsApp</a>
+    </p>
+  </footer>
+
+  <a class="barra-pedido" id="barra-pedido" href="#pedido" hidden></a>
+  <div class="mensaje-flotante" id="flotante" role="status"></div>
+
+  <dialog id="capa-perfume" class="capa" aria-labelledby="perfume-titulo"></dialog>
+
+  <dialog id="capa-elegir" class="capa capa-elegir" aria-labelledby="elegir-titulo"></dialog>
+
+  <dialog id="capa-pedido" class="capa capa-pedido" aria-labelledby="pedido-titulo">
+    <div class="capa-cabeza">
+      <h2 id="pedido-titulo" tabindex="-1">Tu pedido</h2>
+      <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </div>
+    <div id="pedido-vacio" class="vacio">
+      <p>Todavía no has agregado perfumes.</p>
+      <button class="btn" data-cerrar>Ver perfumes</button>
+    </div>
+    <div id="pedido-lleno">
+      <ul id="lineas" class="lineas"></ul>
+      <dl class="cuenta">
+        <div><dt>Envío</dt><dd>Se confirma en el chat</dd></div>
+        <div class="cuenta-total"><dt>Total en perfumes</dt><dd id="total"></dd></div>
+      </dl>
+      <form id="formulario">
+        <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Ciudad y zona<input name="zona" required autocomplete="address-level2" placeholder="Ej. Tegucigalpa, col. Kennedy"></label>
+        <fieldset>
+          <legend>¿Cómo quieres pagar?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="pago" value="Transferencia" checked><span>Transferencia</span></label>
+            <label><input type="radio" name="pago" value="Tarjeta (link de pago)"><span>Tarjeta</span></label>
+            <label><input type="radio" name="pago" value="Contra entrega"><span>Contra entrega</span></label>
+          </div>
+        </fieldset>
+        <label class="casilla"><input type="checkbox" name="esRegalo"><span>Es un regalo</span></label>
+        <label id="campo-regalo" hidden>Mensaje para la tarjeta (opcional)<textarea name="regalo" rows="2" maxlength="200"></textarea></label>
+        <details class="previa" id="previa">
+          <summary>Ver el mensaje que se enviará</summary>
+          <p class="globo" id="globo"></p>
+        </details>
+        <p class="aviso" id="aviso" hidden></p>
+        <button class="btn" type="submit">Enviar pedido por WhatsApp</button>
+        <p class="nota">Aquí no se cobra nada. Lo confirmamos contigo en el chat.</p>
+        <div class="despues" id="despues" hidden>
+          <p><b>¿No se abrió WhatsApp?</b> Prueba de nuevo o copia el mensaje.</p>
+          <a class="btn" id="abrir-whatsapp" target="_blank" rel="noopener">Abrir WhatsApp</a>
+          <button class="btn btn-borde" type="button" data-copiar>Copiar mensaje</button>
+          <button class="btn btn-borde" type="button" data-vaciar>Ya lo envié, vaciar pedido</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <noscript><p class="bloque">Activa JavaScript en tu navegador para ver los perfumes.</p></noscript>
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/asesor.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 const CONFIG = {
   whatsapp: "+504 9913-6673",          // Con código de país y sin espacios: 504XXXXXXXX
   moneda: "L",
-  analytics: "",                       // Código de Google Analytics (G-...). Vacío = no se mide nada
+  analytics: "G-RN8987XYHZ",           // Código de Google Analytics (G-...). Vacío = no se mide nada
   envio: 150,                          // Costo del envío a todo el país
   sitio: "https://chanito1201.github.io/perfect-day-web/",  // Dirección de la tienda, con / al final
 };

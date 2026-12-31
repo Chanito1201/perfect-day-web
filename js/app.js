@@ -12,6 +12,7 @@ const telefono = (() => {
   const n = CONFIG.whatsapp.replace(/\D/g, "");
   return n.length === 8 ? `504${n}` : n;
 })();
+const paginaDe = (p) => `${CONFIG.sitio}perfume/${p.id}/`; // Esta dirección muestra foto y precio en WhatsApp.
 const enlaceWhatsapp = (texto) => `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
 
 /* ---------- Pedido: se guarda en el navegador para no perderlo al recargar ---------- */
@@ -27,6 +28,7 @@ function cambiar(id, delta) {
   pedido[id] = antes + delta;
   if (pedido[id] <= 0) delete pedido[id];
   try { localStorage.setItem("pedido", JSON.stringify(pedido)); } catch (e) {}
+  if (!antes) medirPerfumes("add_to_cart", [[buscar(id), 1]]);
   if (!antes) avisar(`${buscar(id).nombre} se agregó a tu pedido`);
   $("#despues").hidden = true;
   pintarPedido();
@@ -130,8 +132,9 @@ function pintarPerfume(p) {
           <div><dt>Después</dt><dd>${esc(n.corazon)}</dd></div>
           <div><dt>Lo que queda</dt><dd>${esc(n.fondo)}</dd></div></dl>` : ""}
         ${hueco(p, "Agregar a mi pedido")}
+        <p class="entrega"><b>Envío ${dinero(CONFIG.envio)}.</b> Comayagua: el mismo día si confirmas tu pedido antes de las 4:00&nbsp;p.&nbsp;m. Otras ciudades: de 1 a 3 días hábiles.</p>
         <div class="ficha-acciones">
-          <a class="btn btn-borde" target="_blank" rel="noopener" data-whatsapp="Hola, Perfect Day. Tengo una pregunta sobre ${esc(`${p.marca} ${p.nombre} ${p.ml} ml`)}.">Preguntar por WhatsApp</a>
+          <a class="btn btn-borde" target="_blank" rel="noopener" data-whatsapp="Hola, Perfect Day. Tengo una pregunta sobre ${esc(`${p.marca} ${p.nombre} ${p.ml} ml`)}.&#10;${paginaDe(p)}">Preguntar por WhatsApp</a>
           ${enMarco ? "" : `<button class="btn-texto" data-compartir="${p.id}">Compartir este perfume</button>`}
         </div>
       </div>
@@ -144,7 +147,7 @@ const fila = (p, detalle = "") => `
     <small>${esc(typeof detalle === "string" && detalle ? detalle : p.familia)}</small><span class="precio">${dinero(p.precio)}</span></span></a>`;
 
 async function compartir(p) {
-  const url = `${location.href.split("#")[0]}#perfume-${p.id}`;
+  const url = paginaDe(p);
   try {
     if (navigator.share) return await navigator.share({ title: `${p.marca} ${p.nombre} · Perfect Day`, url });
     await navigator.clipboard.writeText(url);
@@ -163,7 +166,9 @@ function pintarPedido() {
   $("#barra-pedido").hidden = !n;
   document.body.classList.toggle("con-pedido", n > 0);
   $("#barra-pedido").innerHTML = `<span>Ver mi pedido (${n})</span><b>${dinero(total())}</b>`;
-  $("#total").textContent = dinero(total());
+  $("#subtotal").textContent = dinero(total());
+  $("#envio").textContent = dinero(CONFIG.envio);
+  $("#total").textContent = dinero(total() + CONFIG.envio);
 
   // Al cambiar una cantidad se redibujan los botones; se devuelve el foco al mismo.
   const activo = document.activeElement?.closest?.("[data-mas],[data-menos]");
@@ -186,11 +191,11 @@ function mensaje() {
   const dato = (k) => (d.get(k) || "").trim();
   const lineas = Object.entries(pedido).map(([id, n]) => {
     const p = buscar(id);
-    return `• ${n} × ${p.marca} ${p.nombre} ${p.ml} ml\n   SKU ${p.sku} · ${dinero(p.precio * n)}`;
+    return `• ${n} × ${p.marca} ${p.nombre} ${p.ml} ml\n   SKU ${p.sku} · ${dinero(p.precio * n)}\n   ${paginaDe(p)}`;
   });
   const regalo = d.get("esRegalo") ? `Es un regalo${dato("regalo") ? `. Tarjeta: ${dato("regalo")}` : ""}` : "";
   return ["Hola, Perfect Day. Quiero este pedido:", "", ...lineas, "",
-    `*Total en perfumes: ${dinero(total())}*`, "Envío: por confirmar", "",
+    `Perfumes: ${dinero(total())}`, `Envío: ${dinero(CONFIG.envio)}`, `*Total: ${dinero(total() + CONFIG.envio)}*`, "",
     `Nombre: ${dato("nombre")}`, `Zona: ${dato("zona")}`, `Pago: ${dato("pago")}`, ...(regalo ? [regalo] : [])].join("\n");
 }
 function pintarMensaje() {
@@ -215,9 +220,25 @@ $("#formulario").addEventListener("submit", (e) => {
   // Un enlace real se abre mejor que window.open en iPhone y dentro de otras apps.
   $("#abrir-whatsapp").href = enlaceWhatsapp(mensaje());
   $("#abrir-whatsapp").click();
+  medirPerfumes("begin_checkout", Object.entries(pedido).map(([id, n]) => [buscar(id), n]));
   $("#despues").hidden = false;
   $("#despues").scrollIntoView({ block: "nearest" });
 });
+
+/* ---------- Buscar un perfume que no está en el catálogo ---------- */
+$("#buscar").hidden = !telefono;
+$("#formulario-buscar").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const dato = (k) => d.get(k).trim();
+  const enlace = $("#abrir-buscar");
+  enlace.href = enlaceWhatsapp(["Hola, Perfect Day. Busco un perfume que no vi en la página:", "",
+    `*${dato("buscado")}*`, ...(dato("detalles") ? [`Detalles: ${dato("detalles")}`] : []), "", `Nombre: ${dato("quien")}`].join("\n"));
+  enlace.click();
+  medir("buscar_perfume");
+  enlace.hidden = false;
+});
+$("#formulario-buscar").addEventListener("input", () => { $("#abrir-buscar").hidden = true; });
 
 /* ---------- Capas: cada una tiene su dirección (#pedido, #elegir, #perfume-eros) ----------
    Así el botón "atrás" del celular las cierra y cada perfume se puede compartir. */
@@ -225,7 +246,7 @@ function capaDe(hash) {
   if (hash === "#pedido") return { capa: $("#capa-pedido"), pintar: pintarPedido };
   if (hash === "#elegir") return { capa: $("#capa-elegir"), pintar: () => iniciarAsesor() };
   const p = hash.startsWith("#perfume-") && buscar(hash.slice(9));
-  return p ? { capa: $("#capa-perfume"), pintar: () => pintarPerfume(p) } : null;
+  return p ? { capa: $("#capa-perfume"), pintar: () => { pintarPerfume(p); medirPerfumes("view_item", [[p, 1]]); } } : null;
 }
 let profundidad = 0; // Cuántas capas se abrieron seguidas.
 function sincronizar() {
@@ -256,6 +277,7 @@ function prepararEnlaces() {
   });
 }
 document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-whatsapp]")) medir("preguntar_whatsapp");
   const b = e.target.closest("button");
   if (!b) return;
   const d = b.dataset;
@@ -277,7 +299,7 @@ $("#orden").addEventListener("change", cambiarCatalogo);
 /* ---------- Inicio ---------- */
 try {
   const c = JSON.parse(localStorage.getItem("cliente")) || {};
-  $("[name=nombre]").value = c.nombre || "";
+  $("[name=nombre]").value = $("[name=quien]").value = c.nombre || "";
   $("[name=zona]").value = c.zona || "";
 } catch (e) {}
 pintarVitrina();

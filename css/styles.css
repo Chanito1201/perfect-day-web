@@ -122,6 +122,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 /* ---------- Secciones ---------- */
 .asesoria { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; background: var(--arena); }
 .asesoria p { margin-top: 8px; max-width: 46ch; }
+.buscar { display: grid; gap: 24px; }
+.buscar p { margin-top: 8px; max-width: 46ch; }
 .bloque-cielo { background: var(--cielo); }
 .pasos { display: grid; gap: 0; padding: 0; margin: 20px 0 0; list-style: none; counter-reset: paso; }
 .pasos li { position: relative; padding: 0 0 22px 60px; counter-increment: paso; }
@@ -198,15 +200,25 @@ footer { display: flex; flex-direction: column; gap: 10px; padding: 32px var(--l
 .respuestas button:hover, .respuestas button:active { border-color: var(--mar); }
 .respuestas small { font-size: 15px; }
 
+/* ---------- Páginas de texto ---------- */
+.texto { max-width: calc(68ch + 2 * var(--lado)); margin: 0 auto; }
+.texto h1 { font-size: clamp(36px, 6vw, 56px); }
+.texto h2 { margin: 36px 0 10px; font-size: 26px; }
+.texto ul { margin: 10px 0 0; padding-left: 22px; }
+.texto li { margin-bottom: 6px; }
+.texto .btn { margin-top: 20px; }
+
 /* ---------- Pedido ---------- */
 .vacio { display: grid; gap: 18px; justify-items: start; padding: 20px 0; }
 .lineas { list-style: none; margin: 12px 0 0; padding: 0; }
 .lineas li { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--borde); }
 .lineas li > div:not(.cantidad) { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
-.cuenta { margin: 14px 0 22px; }
+.cuenta { margin: 14px 0 8px; }
 .cuenta div { display: flex; justify-content: space-between; gap: 12px; }
 .cuenta dd { margin: 0; text-align: right; }
 .cuenta-total { margin-top: 4px; font-size: 20px; font-weight: 700; }
+.entrega { font-size: 15px; line-height: 1.45; }
+.cuenta + .entrega { margin-bottom: 22px; }
 form { display: flex; flex-direction: column; gap: 16px; }
 label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 16px; }
 input, select, textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #7C8270; border-radius: 10px; background: #fff; color: var(--encina); font: 16px var(--texto); }
@@ -258,6 +270,7 @@ legend { padding: 0 0 6px; font-weight: 700; font-size: 16px; }
   .pasos li { padding: 58px 0 0; }
   .pasos li:not(:last-child)::after { left: 42px; right: -24px; top: 20px; bottom: auto; width: auto; height: 2px; }
   .ayuda { grid-template-columns: 1fr 1.6fr; gap: 48px; }
+  .buscar { grid-template-columns: 1fr 1fr; gap: 64px; }
   footer { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 @media (min-width: 1280px) { .portada { grid-template-columns: 1fr 1fr; } }

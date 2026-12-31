@@ -1,14 +1,21 @@
 """Arma la tienda con las fichas de catalogo/.
 
 Cloudflare lo corre solo cada vez que se guarda algo en el panel:
-  python3 construir.py   ->  js/productos.js  y  publico/ (lo que se publica)
+  pip install pillow && python3 construir.py   ->  js/productos.js  y  publico/ (lo que se publica)
+
+Cada perfume tiene su página, publico/perfume/<id>/, con la foto y el precio que muestra
+WhatsApp al compartir el enlace. Al abrirla, lleva a la ficha del perfume en la tienda.
 
 Si una ficha tiene un error, se detiene y la tienda se queda como estaba.
 """
 import json
+import re
 import shutil
 import sys
+from html import escape
 from pathlib import Path
+
+from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent
 PUBLICO = RAIZ / "publico"
@@ -50,6 +57,50 @@ def leer(ruta):
     }, []
 
 
+def pagina(p, sitio, robots):
+    """Página mínima de un perfume: WhatsApp lee sus datos y a la persona la lleva a la tienda."""
+    titulo = escape(f"{p['marca']} {p['nombre']} {p['ml']} ml")
+    estado = "" if p["disponible"] else "Agotado por ahora. "
+    detalle = escape(f"{estado}L {p['precio']:,} · {p['familia']}. {p['descripcion']}")
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo} · Perfect Day</title>
+  <meta name="description" content="{detalle}">
+  {robots}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Perfect Day">
+  <meta property="og:title" content="{titulo}">
+  <meta property="og:description" content="{detalle}">
+  <meta property="og:url" content="{sitio}perfume/{p['id']}/">
+  <meta property="og:image" content="{sitio}assets/compartir/{p['id']}.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <script>location.replace("../../#perfume-{p['id']}")</script>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <main class="bloque texto">
+    <h1>{titulo}</h1>
+    <p>{detalle}</p>
+    <a class="btn" href="../../#perfume-{p['id']}">Ver en la tienda</a>
+  </main>
+</body>
+</html>
+"""
+
+
+def imagen(p, destino):
+    """Imagen de 1200x630 con el perfume dentro del arco de la marca, en menos de 300 KB."""
+    base = Image.open(RAIZ / "assets" / "compartir-base.png").convert("RGB")
+    foto = Image.open(RAIZ / p["foto"]).convert("RGBA")
+    foto.thumbnail((416, 416), Image.LANCZOS)
+    base.paste(foto, (600 - foto.width // 2, 562 - foto.height), foto)
+    base.save(destino, quality=86, optimize=True)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     productos, fallas = [], []
@@ -75,6 +126,22 @@ def main():
     shutil.copy2(RAIZ / "index.html", PUBLICO)
     for carpeta in ("css", "js", "assets"):
         shutil.copytree(RAIZ / carpeta, PUBLICO / carpeta, ignore=shutil.ignore_patterns("*.txt"))
+    shutil.copy2(RAIZ / "envios-y-cambios.html", PUBLICO)
+    (PUBLICO / "assets" / "compartir-base.png").unlink()
+
+    # WhatsApp necesita direcciones completas.
+    sitio = re.search(r'sitio:\s*"([^"]+/)"', (RAIZ / "js" / "config.js").read_text(encoding="utf-8")).group(1)
+    inicio = (RAIZ / "index.html").read_text(encoding="utf-8")
+    inicio = inicio.replace('property="og:url" content="./"', f'property="og:url" content="{sitio}"')
+    inicio = inicio.replace('content="assets/compartir.jpg"', f'content="{sitio}assets/compartir.jpg"')
+    (PUBLICO / "index.html").write_text(inicio, encoding="utf-8", newline="\n")
+    robots = '<meta name="robots" content="noindex">' if 'content="noindex"' in inicio else ""
+    (PUBLICO / "assets" / "compartir").mkdir()
+    for p in limpios:
+        carpeta = PUBLICO / "perfume" / p["id"]
+        carpeta.mkdir(parents=True)
+        (carpeta / "index.html").write_text(pagina(p, sitio, robots), encoding="utf-8", newline="\n")
+        imagen(p, PUBLICO / "assets" / "compartir" / f"{p['id']}.jpg")
     print(f"Listo: {len(limpios)} perfumes en la tienda, {len(productos) - len(limpios)} ocultos.")
 
 

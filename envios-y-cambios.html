@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Envíos y cambios · Perfect Day</title>
+  <meta name="description" content="Cuánto cuesta el envío, cuánto tarda y cómo pedir un cambio o una devolución en Perfect Day.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F1E7DA">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icono-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Nunito+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="index.html" aria-label="Perfect Day, inicio"><img class="marca-signo" src="assets/logo.svg" alt="" width="36" height="52"><img class="marca-nombre" src="assets/nombre.svg" alt="Perfect Day" width="150" height="12"></a>
+    <a class="btn btn-borde" href="index.html#perfumes">Perfumes</a>
+  </header>
+
+  <main class="bloque texto">
+    <h1>Envíos y cambios</h1>
+
+    <h2>Envíos</h2>
+    <ul>
+      <li>El envío cuesta <b>L 150</b> a todo el país.</li>
+      <li><b>Comayagua:</b> el mismo día si confirmas tu pedido por WhatsApp antes de las 4:00&nbsp;p.&nbsp;m. Si lo confirmas más tarde, sale al día siguiente.</li>
+      <li><b>Otras ciudades:</b> de 1 a 3 días hábiles.</li>
+    </ul>
+
+    <h2>Si cambias de opinión</h2>
+    <p>Tienes <b>5 días hábiles</b> desde que recibes tu perfume para devolverlo o cambiarlo por otro.</p>
+    <ul>
+      <li>Debe estar sellado, sin usar y en su empaque original.</li>
+      <li>Nosotros pagamos el envío de la devolución.</li>
+      <li>Si prefieres tu dinero, te lo devolvemos completo, por el mismo medio con que pagaste, en un máximo de 5 días hábiles desde que nos avisas.</li>
+      <li>Si lo cambias por otro, solo ajustamos la diferencia de precio.</li>
+    </ul>
+
+    <h2>Si llega dañado o no es el que pediste</h2>
+    <p>Escríbenos apenas lo recibas, con fotos del perfume y del paquete. Te enviamos otro sin costo o te devolvemos tu dinero, como prefieras.</p>
+
+    <h2>Si el atomizador falla o el frasco gotea</h2>
+    <p>Avísanos en cuanto lo notes y mándanos un video corto. Si es un defecto de fábrica, lo cambiamos aunque ya lo hayas abierto.</p>
+
+    <h2>Lo que no podemos cambiar</h2>
+    <p>Un perfume abierto o usado porque el aroma no te gustó: por higiene, no podemos entregárselo a otra persona. Si tienes dudas, pregúntanos antes y te ayudamos a elegir.</p>
+
+    <h2>Cómo pedir un cambio</h2>
+    <p>Escríbenos por WhatsApp con tu nombre, qué perfume compraste y qué pasó. Te respondemos con los pasos a seguir.</p>
+    <a class="btn" data-whatsapp="Hola, Perfect Day. Necesito ayuda con un cambio o una devolución." href="index.html#ayuda">Escribir por WhatsApp</a>
+
+    <section data-privacidad hidden>
+      <h2>Privacidad</h2>
+      <p>Usamos Google Analytics para contar las visitas y saber qué perfumes se ven más. No le enviamos tu nombre, tu teléfono ni lo que escribes en tus pedidos.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="marca"><img class="marca-signo" src="assets/logo-claro.svg" alt="" width="33" height="48"><img class="marca-nombre" src="assets/nombre-claro.svg" alt="Perfect Day" width="150" height="12"></div>
+    <p class="pie-enlaces"><a href="index.html">Volver a la tienda</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/medir.js"></script>
+  <script>
+    const telefono = CONFIG.whatsapp.replace(/\D/g, "").replace(/^(\d{8})$/, "504$1");
+    document.querySelectorAll("[data-whatsapp]").forEach((a) => {
+      a.href = `https://wa.me/${telefono}?text=${encodeURIComponent(a.dataset.whatsapp)}`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "disponible": true,
+  "destacado": false,
+  "marca": "Rasasi",
+  "nombre": "Hawas Malibu",
+  "precio": 1462,
+  "foto": "assets/img/hawas-malibu.webp",
+  "para": "Caballero",
+  "tipo": "Eau de Parfum",
+  "ml": 100,
+  "familia": "Frutal fresco",
+  "aromas": [
+    "fresco",
+    "dulce"
+  ],
+  "descripcion": "Piña, naranja y toronja que se vuelven cálidas en la piel. Alegre y con presencia, como una tarde de playa.",
+  "notas": {
+    "salida": "piña, naranja, toronja",
+    "corazon": "ámbar, lavanda, iris",
+    "fondo": "haba tonka, almizcle, pachulí, cashmeran"
+  },
+  "sku": "614514331071",
+  "manual": false,
+  "orden": 30
+}

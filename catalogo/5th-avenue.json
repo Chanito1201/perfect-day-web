@@ -1,0 +1,25 @@
+{
+  "visible": true,
+  "disponible": true,
+  "destacado": false,
+  "marca": "Elizabeth Arden",
+  "nombre": "5th Avenue",
+  "precio": 1262,
+  "foto": "assets/img/5th-avenue.webp",
+  "para": "Dama",
+  "tipo": "Eau de Parfum",
+  "ml": 125,
+  "familia": "Floral elegante",
+  "aromas": [
+    "floral"
+  ],
+  "descripcion": "Flores blancas y un toque de mandarina, con un final suave de sándalo. Discreto y bien puesto: va perfecto a la oficina.",
+  "notas": {
+    "salida": "tilo, lila, mandarina, bergamota",
+    "corazon": "jazmín, rosa, lirio",
+    "fondo": "ámbar, sándalo, iris, vainilla"
+  },
+  "sku": "85805390600",
+  "manual": false,
+  "orden": 10
+}

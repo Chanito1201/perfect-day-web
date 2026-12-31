@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "disponible": true,
+  "destacado": false,
+  "marca": "Afnan Zimaya",
+  "nombre": "Sharaf The Club",
+  "precio": 1216,
+  "foto": "assets/img/sharaf-the-club.webp",
+  "para": "Unisex",
+  "tipo": "Extrait de Parfum",
+  "ml": 100,
+  "familia": "Frutal ambarado",
+  "aromas": [
+    "calido",
+    "dulce"
+  ],
+  "descripcion": "Frutas con un fondo de almizcle y ámbar que envuelve. Con presencia, para salidas y ocasiones especiales.",
+  "notas": {
+    "salida": "",
+    "corazon": "",
+    "fondo": ""
+  },
+  "sku": "6290171074199",
+  "manual": false,
+  "orden": 90
+}

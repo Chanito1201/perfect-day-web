@@ -1,0 +1,25 @@
+{
+  "visible": true,
+  "disponible": true,
+  "destacado": true,
+  "marca": "Ariana Grande",
+  "nombre": "Sweet Like Candy",
+  "precio": 1862,
+  "foto": "assets/img/sweet-like-candy.webp",
+  "para": "Dama",
+  "tipo": "Eau de Parfum",
+  "ml": 100,
+  "familia": "Dulce frutal",
+  "aromas": [
+    "dulce"
+  ],
+  "descripcion": "Mora, pera y malvavisco con un fondo de vainilla. Dulce, juvenil y muy fácil de regalar.",
+  "notas": {
+    "salida": "mora, pera, bergamota",
+    "corazon": "madreselva, jazmín, malvavisco",
+    "fondo": "vainilla, almizcle, madera de cachemira"
+  },
+  "sku": "840534601225",
+  "manual": false,
+  "orden": 70
+}

@@ -5,6 +5,9 @@
 !/css/
 !/js/
 !/assets/
+!/catalogo/
+!/construir.py
+!/.pages.yml
 Thumbs.db
 .DS_Store
 *.log

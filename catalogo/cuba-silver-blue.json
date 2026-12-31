@@ -1,0 +1,25 @@
+{
+  "visible": true,
+  "disponible": true,
+  "destacado": false,
+  "marca": "Cuba",
+  "nombre": "Silver Blue",
+  "precio": 419,
+  "foto": "assets/img/cuba-silver-blue.webp",
+  "para": "Caballero",
+  "tipo": "Eau de Toilette",
+  "ml": 100,
+  "familia": "Fresco amaderado",
+  "aromas": [
+    "fresco"
+  ],
+  "descripcion": "Aromático, limpio y relajado, con un toque de madera. Práctico para el calor y para todos los días.",
+  "notas": {
+    "salida": "",
+    "corazon": "",
+    "fondo": ""
+  },
+  "sku": "5425017736400",
+  "manual": false,
+  "orden": 100
+}

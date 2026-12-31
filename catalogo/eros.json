@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "disponible": true,
+  "destacado": true,
+  "marca": "Versace",
+  "nombre": "Eros",
+  "precio": 3252,
+  "foto": "assets/img/eros.webp",
+  "para": "Caballero",
+  "tipo": "Eau de Toilette",
+  "ml": 100,
+  "familia": "Fresco intenso",
+  "aromas": [
+    "fresco",
+    "calido"
+  ],
+  "descripcion": "Menta y manzana verde al inicio; vainilla y maderas al final. Fresco, pero con carácter para salir de noche.",
+  "notas": {
+    "salida": "menta, manzana verde, limón",
+    "corazon": "haba tonka, geranio, ambroxan",
+    "fondo": "vainilla, vetiver, musgo de roble, cedro"
+  },
+  "sku": "8011003809219",
+  "manual": false,
+  "orden": 50
+}

@@ -1,0 +1,25 @@
+{
+  "visible": true,
+  "disponible": true,
+  "destacado": true,
+  "marca": "Dolce & Gabbana",
+  "nombre": "Light Blue",
+  "precio": 2620,
+  "foto": "assets/img/light-blue.webp",
+  "para": "Dama",
+  "tipo": "Eau de Toilette",
+  "ml": 100,
+  "familia": "Fresco cítrico",
+  "aromas": [
+    "fresco"
+  ],
+  "descripcion": "Limón, manzana y flores ligeras sobre maderas claras. Fresco de principio a fin, para días de calor.",
+  "notas": {
+    "salida": "limón siciliano, manzana, campanilla",
+    "corazon": "bambú, jazmín, rosa blanca",
+    "fondo": "cedro, almizcle, ámbar"
+  },
+  "sku": "8057971180318",
+  "manual": false,
+  "orden": 20
+}

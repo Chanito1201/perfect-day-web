@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "disponible": true,
+  "destacado": false,
+  "marca": "Al Haramain",
+  "nombre": "Amber Oud Gold",
+  "precio": 2266,
+  "foto": "assets/img/amber-oud-gold.webp",
+  "para": "Unisex",
+  "tipo": "Eau de Parfum",
+  "ml": 100,
+  "familia": "Cálido frutal",
+  "aromas": [
+    "calido",
+    "dulce"
+  ],
+  "descripcion": "Melón y piña sobre ámbar, vainilla y maderas. Cálido y envolvente, fácil de compartir en pareja.",
+  "notas": {
+    "salida": "bergamota, notas verdes",
+    "corazon": "melón, piña, ámbar dulce",
+    "fondo": "vainilla, almizcle, maderas"
+  },
+  "sku": "6291100130122",
+  "manual": false,
+  "orden": 60
+}

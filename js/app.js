@@ -71,7 +71,9 @@ const tarjeta = (p) => `
   </article>`;
 
 /* ---------- Portada ---------- */
-const DESTACADOS = ["light-blue", "eros", "sweet-like-candy"].map(buscar).filter(Boolean);
+// Los que tienen encendido "Mostrar en la portada"; si no hay, los primeros del catálogo.
+const elegidos = PRODUCTOS.filter((p) => p.destacado);
+const DESTACADOS = (elegidos.length ? elegidos : PRODUCTOS).slice(0, 3);
 function pintarVitrina(p = DESTACADOS[0] || PRODUCTOS[0]) {
   const v = $("#vitrina");
   if (!v.innerHTML) {

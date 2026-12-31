@@ -1,0 +1,136 @@
+# Panel de la tienda (Pages CMS): https://app.pagescms.org
+media:
+  - name: fotos
+    label: Fotos
+    input: assets/img
+    output: assets/img
+    extensions: [webp, png, jpg, jpeg]
+    rename: safe
+    maxsize: 2MB
+
+content:
+  - name: perfumes
+    label: Perfumes
+    type: collection
+    path: catalogo
+    format: json
+    filename: "{marca}-{nombre}-{ml}.json"
+    subfolders: false
+    create:
+      label: Agregar perfume
+    view:
+      primary: nombre
+      fields: [foto, nombre, marca, precio, disponible, visible]
+      sort: [orden, nombre, marca, precio]
+      search: [nombre, marca, sku]
+      default:
+        sort: orden
+        order: asc
+    fields:
+      - name: visible
+        label: Mostrar en la tienda
+        description: Apágalo para esconder el perfume sin borrarlo.
+        type: boolean
+        default: true
+      - name: disponible
+        label: Hay existencia
+        description: Apágalo si se agotó. En la tienda dirá "Agotado · Preguntar".
+        type: boolean
+        default: true
+      - name: destacado
+        label: Mostrar en la portada
+        description: Salen los primeros 3 que tengan esto encendido.
+        type: boolean
+        default: false
+      - name: marca
+        label: Marca
+        type: string
+        required: true
+      - name: nombre
+        label: Nombre
+        type: string
+        required: true
+      - name: precio
+        label: Precio de venta (lempiras)
+        description: Lo que paga el cliente. Solo el número, sin L ni comas.
+        type: number
+        required: true
+        options:
+          min: 1
+      - name: foto
+        label: Foto
+        description: Mejor cuadrada y con el fondo transparente.
+        type: image
+        required: true
+      - name: para
+        label: Para quién es
+        type: select
+        required: true
+        options:
+          values: [Dama, Caballero, Unisex]
+      - name: tipo
+        label: Tipo
+        type: select
+        required: true
+        options:
+          values: [Eau de Parfum, Eau de Toilette, Extrait de Parfum, Parfum, Eau de Cologne, Body Mist]
+      - name: ml
+        label: Tamaño en ml
+        type: number
+        required: true
+        options:
+          min: 1
+      - name: familia
+        label: A qué huele, en dos palabras
+        description: "Por ejemplo: Floral elegante, Fresco cítrico."
+        type: string
+        required: true
+      - name: aromas
+        label: Aromas para "Ayúdame a elegir"
+        type: select
+        required: true
+        options:
+          multiple: true
+          min: 1
+          values:
+            - { value: fresco, label: Fresco }
+            - { value: dulce, label: Dulce }
+            - { value: floral, label: Floral }
+            - { value: calido, label: Cálido }
+      - name: descripcion
+        label: Descripción
+        description: Dos frases cortas, a qué huele y para qué momento.
+        type: text
+        required: true
+      - name: notas
+        label: Notas del perfume
+        description: Llena las tres o déjalas vacías si no las conoces.
+        type: object
+        fields:
+          - name: salida
+            label: Al ponértelo
+            type: string
+          - name: corazon
+            label: Después
+            type: string
+          - name: fondo
+            label: Lo que queda
+            type: string
+      - name: sku
+        label: Código (SKU)
+        description: El del proveedor. Sale en el mensaje del pedido.
+        type: string
+        required: true
+      - name: manual
+        label: Yo controlo el precio y la existencia
+        description: Enciéndelo para que el actualizador de precios no toque este perfume.
+        type: boolean
+        default: false
+      - name: orden
+        label: Orden en la tienda
+        description: Los números más bajos salen primero.
+        type: number
+
+settings:
+  content:
+    merge: true

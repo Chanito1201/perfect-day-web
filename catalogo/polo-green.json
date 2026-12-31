@@ -1,0 +1,25 @@
+{
+  "visible": true,
+  "disponible": true,
+  "destacado": false,
+  "marca": "Ralph Lauren",
+  "nombre": "Polo Green",
+  "precio": 3077,
+  "foto": "assets/img/polo-green.webp",
+  "para": "Caballero",
+  "tipo": "Eau de Toilette",
+  "ml": 125,
+  "familia": "Verde intenso",
+  "aromas": [
+    "calido"
+  ],
+  "descripcion": "Pino y albahaca sobre cuero, musgo y tabaco. Un clásico firme, para quien prefiere lo tradicional.",
+  "notas": {
+    "salida": "pino, artemisa, albahaca",
+    "corazon": "cuero, pachulí",
+    "fondo": "musgo de roble, tabaco"
+  },
+  "sku": "3605972793317",
+  "manual": false,
+  "orden": 80
+}

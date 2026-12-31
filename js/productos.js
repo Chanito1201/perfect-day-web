@@ -1,5 +1,4 @@
-// Archivo generado por scripts/actualizar.py. No lo edites a mano:
-// cambia scripts/catalogo.json y vuelve a correr el script.
+// Archivo generado por construir.py con las fichas de catalogo/. No lo edites a mano.
 const PRODUCTOS = [
   {
     "id": "5th-avenue",
@@ -21,6 +20,7 @@ const PRODUCTOS = [
     },
     "precio": 1262,
     "disponible": true,
+    "destacado": false,
     "foto": "assets/img/5th-avenue.webp"
   },
   {
@@ -43,6 +43,7 @@ const PRODUCTOS = [
     },
     "precio": 2620,
     "disponible": true,
+    "destacado": true,
     "foto": "assets/img/light-blue.webp"
   },
   {
@@ -66,6 +67,7 @@ const PRODUCTOS = [
     },
     "precio": 1462,
     "disponible": true,
+    "destacado": false,
     "foto": "assets/img/hawas-malibu.webp"
   },
   {
@@ -89,6 +91,7 @@ const PRODUCTOS = [
     },
     "precio": 4342,
     "disponible": true,
+    "destacado": false,
     "foto": "assets/img/la-vie-est-belle.webp"
   },
   {
@@ -112,6 +115,7 @@ const PRODUCTOS = [
     },
     "precio": 3252,
     "disponible": true,
+    "destacado": true,
     "foto": "assets/img/eros.webp"
   },
   {
@@ -135,6 +139,7 @@ const PRODUCTOS = [
     },
     "precio": 2266,
     "disponible": true,
+    "destacado": false,
     "foto": "assets/img/amber-oud-gold.webp"
   },
   {
@@ -157,6 +162,7 @@ const PRODUCTOS = [
     },
     "precio": 1862,
     "disponible": true,
+    "destacado": true,
     "foto": "assets/img/sweet-like-candy.webp"
   },
   {
@@ -179,6 +185,7 @@ const PRODUCTOS = [
     },
     "precio": 3077,
     "disponible": true,
+    "destacado": false,
     "foto": "assets/img/polo-green.webp"
   },
   {
@@ -198,6 +205,7 @@ const PRODUCTOS = [
     "notas": null,
     "precio": 1216,
     "disponible": true,
+    "destacado": false,
     "foto": "assets/img/sharaf-the-club.webp"
   },
   {
@@ -216,6 +224,7 @@ const PRODUCTOS = [
     "notas": null,
     "precio": 419,
     "disponible": true,
+    "destacado": false,
     "foto": "assets/img/cuba-silver-blue.webp"
   }
 ];

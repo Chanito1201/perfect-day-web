@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "disponible": true,
+  "destacado": false,
+  "marca": "Lancôme",
+  "nombre": "La Vie Est Belle",
+  "precio": 4342,
+  "foto": "assets/img/la-vie-est-belle.webp",
+  "para": "Dama",
+  "tipo": "Eau de Parfum",
+  "ml": 100,
+  "familia": "Dulce floral",
+  "aromas": [
+    "dulce",
+    "floral"
+  ],
+  "descripcion": "Iris y azahar envueltos en praliné y vainilla. Dulce con elegancia, y el frasco se puede recargar.",
+  "notas": {
+    "salida": "grosella negra, pera",
+    "corazon": "iris, jazmín, azahar",
+    "fondo": "praliné, vainilla, pachulí, haba tonka"
+  },
+  "sku": "3605533286555",
+  "manual": false,
+  "orden": 40
+}

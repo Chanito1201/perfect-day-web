@@ -6,14 +6,7 @@ const buscar = (id) => PRODUCTOS.find((p) => p.id === id);
 const enMarco = window !== window.top; // Dentro de otra página no se puede compartir el enlace.
 const conMovimiento = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- WhatsApp ---------- */
-// Acepta el número escrito con espacios, guiones o "+". Con 8 dígitos agrega el código de Honduras.
-const telefono = (() => {
-  const n = CONFIG.whatsapp.replace(/\D/g, "");
-  return n.length === 8 ? `504${n}` : n;
-})();
 const paginaDe = (p) => `${CONFIG.sitio}perfume/${p.id}/`; // Esta dirección muestra foto y precio en WhatsApp.
-const enlaceWhatsapp = (texto) => `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
 
 /* ---------- Pedido: se guarda en el navegador para no perderlo al recargar ---------- */
 let pedido = {};
@@ -233,7 +226,7 @@ $("#formulario-buscar").addEventListener("submit", (e) => {
   const dato = (k) => d.get(k).trim();
   const enlace = $("#abrir-buscar");
   enlace.href = enlaceWhatsapp(["Hola, Perfect Day. Busco un perfume que no vi en la página:", "",
-    `*${dato("buscado")}*`, ...(dato("detalles") ? [`Detalles: ${dato("detalles")}`] : []), "", `Nombre: ${dato("quien")}`].join("\n"));
+    `*${dato("buscado")}*`, ...(dato("detalles") ? [`Detalles: ${dato("detalles")}`] : []), ...(dato("quien") ? ["", `Nombre: ${dato("quien")}`] : [])].join("\n"));
   enlace.click();
   medir("buscar_perfume");
   enlace.hidden = false;
@@ -270,12 +263,6 @@ document.querySelectorAll("dialog").forEach((d) => {
 });
 
 /* ---------- Eventos ---------- */
-function prepararEnlaces() {
-  document.querySelectorAll("[data-whatsapp]").forEach((a) => {
-    if (telefono) { a.href = enlaceWhatsapp(a.dataset.whatsapp); a.target = "_blank"; a.rel = "noopener"; }
-    else a.hidden = true;
-  });
-}
 document.addEventListener("click", (e) => {
   if (e.target.closest("[data-whatsapp]")) medir("preguntar_whatsapp");
   const b = e.target.closest("button");

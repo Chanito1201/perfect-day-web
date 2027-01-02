@@ -17,9 +17,8 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icono-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Nunito+Sans:wght@400;700&display=swap">
+  <link rel="preload" href="assets/letras/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/letras/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -79,9 +78,9 @@
       <form id="formulario-buscar">
         <label>¿Qué perfume buscas?<input name="buscado" required maxlength="120" placeholder="Marca y nombre"></label>
         <label>Detalles (opcional)<input name="detalles" maxlength="160" placeholder="Tamaño, presupuesto o para cuándo"></label>
-        <label>Tu nombre<input name="quien" required autocomplete="name"></label>
+        <label>Tu nombre (opcional)<input name="quien" autocomplete="name"></label>
         <button class="btn" type="submit">Pedir que lo busquen</button>
-        <a class="btn-texto" id="abrir-buscar" target="_blank" rel="noopener" hidden>¿No se abrió WhatsApp? Toca aquí</a>
+        <a class="btn-texto" id="abrir-buscar" data-privado target="_blank" rel="noopener" hidden>¿No se abrió WhatsApp? Toca aquí</a>
       </form>
     </section>
 
@@ -112,9 +111,10 @@
     <p>Tienda en línea · Comayagua, Honduras</p>
     <p class="pie-enlaces">
       <a href="https://www.instagram.com/perfectday.hn/" target="_blank" rel="noopener">Instagram</a>
-      <a data-whatsapp="Hola, Perfect Day. Tengo una pregunta." href="#ayuda">WhatsApp</a>
-      <a href="envios-y-cambios.html">Envíos y cambios</a>
+      <a data-whatsapp="Hola, Perfect Day. Tengo una pregunta." href="#ayuda">WhatsApp <span data-numero></span></a>
       <a href="mailto:perfumes@perfectdayhn.com">perfumes@perfectdayhn.com</a>
+      <a href="envios-y-cambios.html">Envíos y cambios</a>
+      <a href="privacidad.html">Privacidad</a>
     </p>
   </footer>
 
@@ -162,9 +162,10 @@
         <p class="aviso" id="aviso" hidden></p>
         <button class="btn" type="submit">Enviar pedido por WhatsApp</button>
         <p class="nota">Aquí no se cobra nada. Antes de que pagues te confirmamos que tu perfume está disponible.</p>
+        <p class="nota">Después de recibirlo tienes 5 días hábiles para devolverlo sellado. <a href="privacidad.html">Cómo cuidamos tus datos</a>.</p>
         <div class="despues" id="despues" hidden>
           <p><b>¿No se abrió WhatsApp?</b> Prueba de nuevo o copia el mensaje.</p>
-          <a class="btn" id="abrir-whatsapp" target="_blank" rel="noopener">Abrir WhatsApp</a>
+          <a class="btn" id="abrir-whatsapp" data-privado target="_blank" rel="noopener">Abrir WhatsApp</a>
           <button class="btn btn-borde" type="button" data-copiar>Copiar mensaje</button>
           <button class="btn btn-borde" type="button" data-vaciar>Ya lo envié, vaciar pedido</button>
         </div>
@@ -174,6 +175,7 @@
 
   <noscript><p class="bloque">Activa JavaScript en tu navegador para ver los perfumes.</p></noscript>
   <script src="js/config.js"></script>
+  <script src="js/comun.js"></script>
   <script src="js/medir.js"></script>
   <script src="js/productos.js"></script>
   <script src="js/app.js"></script>

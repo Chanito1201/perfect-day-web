@@ -9,9 +9,6 @@
   <meta name="theme-color" content="#F1E7DA">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icono-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Nunito+Sans:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -49,29 +46,17 @@
     <p>Un perfume abierto o usado porque el aroma no te gustó: por higiene, no podemos entregárselo a otra persona. Si tienes dudas, pregúntanos antes y te ayudamos a elegir.</p>
 
     <h2>Cómo pedir un cambio</h2>
-    <p>Escríbenos por WhatsApp con tu nombre, qué perfume compraste y qué pasó. Te respondemos con los pasos a seguir.</p>
+    <p>Escríbenos por WhatsApp o a <a href="mailto:perfumes@perfectdayhn.com">perfumes@perfectdayhn.com</a> con tu nombre, qué perfume compraste y qué pasó. Te respondemos con los pasos a seguir.</p>
     <a class="btn" data-whatsapp="Hola, Perfect Day. Necesito ayuda con un cambio o una devolución." href="index.html#ayuda">Escribir por WhatsApp</a>
-
-    <section data-privacidad hidden>
-      <h2>Privacidad</h2>
-      <p data-privacidad="google" hidden>Usamos Google Analytics para contar las visitas y saber qué perfumes se ven más.</p>
-      <p data-privacidad="meta" hidden>Usamos el píxel de Meta (Facebook e Instagram) para saber si nuestros anuncios funcionan y mostrarlos a personas a las que les puedan interesar. Meta recibe qué perfumes viste o agregaste.</p>
-      <p>No les enviamos tu nombre, tu teléfono ni lo que escribes en tus pedidos.</p>
-    </section>
   </main>
 
   <footer>
     <div class="marca"><img class="marca-signo" src="assets/logo-claro.svg" alt="" width="33" height="48"><img class="marca-nombre" src="assets/nombre-claro.svg" alt="Perfect Day" width="150" height="12"></div>
-    <p class="pie-enlaces"><a href="index.html">Volver a la tienda</a></p>
+    <p class="pie-enlaces"><a href="index.html">Volver a la tienda</a><a href="privacidad.html">Privacidad</a></p>
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/comun.js"></script>
   <script src="js/medir.js"></script>
-  <script>
-    const telefono = CONFIG.whatsapp.replace(/\D/g, "").replace(/^(\d{8})$/, "504$1");
-    document.querySelectorAll("[data-whatsapp]").forEach((a) => {
-      a.href = `https://wa.me/${telefono}?text=${encodeURIComponent(a.dataset.whatsapp)}`;
-    });
-  </script>
 </body>
 </html>

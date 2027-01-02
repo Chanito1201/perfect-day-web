@@ -126,7 +126,8 @@ def main():
     shutil.copy2(RAIZ / "index.html", PUBLICO)
     for carpeta in ("css", "js", "assets"):
         shutil.copytree(RAIZ / carpeta, PUBLICO / carpeta, ignore=shutil.ignore_patterns("*.txt"))
-    shutil.copy2(RAIZ / "envios-y-cambios.html", PUBLICO)
+    for texto in ("envios-y-cambios.html", "privacidad.html"):
+        shutil.copy2(RAIZ / texto, PUBLICO)
     (PUBLICO / "assets" / "compartir-base.png").unlink()
 
     # WhatsApp necesita direcciones completas.

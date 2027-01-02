@@ -131,6 +131,9 @@ def main():
 
     # WhatsApp necesita direcciones completas.
     sitio = re.search(r'sitio:\s*"([^"]+/)"', (RAIZ / "js" / "config.js").read_text(encoding="utf-8")).group(1)
+    dominio = sitio.split("/")[2]
+    if not dominio.endswith(".github.io"):  # Así GitHub Pages sabe que la tienda vive en su dominio propio.
+        (PUBLICO / "CNAME").write_text(dominio + "\n", encoding="utf-8", newline="\n")
     inicio = (RAIZ / "index.html").read_text(encoding="utf-8")
     inicio = inicio.replace('property="og:url" content="./"', f'property="og:url" content="{sitio}"')
     inicio = inicio.replace('content="assets/compartir.jpg"', f'content="{sitio}assets/compartir.jpg"')

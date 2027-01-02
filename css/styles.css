@@ -141,7 +141,7 @@ summary::after { content: "+"; color: var(--mar); font-size: 24px; line-height: 
 details[open] > summary::after { content: "−"; }
 .ayuda details p { padding: 0 0 18px; max-width: 60ch; }
 footer { display: flex; flex-direction: column; gap: 10px; padding: 32px var(--lado); background: var(--encina); color: #fff; }
-.pie-enlaces { display: flex; gap: 24px; }
+.pie-enlaces { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .pie-enlaces a { display: flex; align-items: center; min-height: 44px; color: #fff; }
 .con-pedido footer { padding-bottom: 110px; }
 
